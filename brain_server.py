@@ -31,10 +31,12 @@ def safe_path(filepath, base_dir):
         raise ValueError(f"Path escape blocked: {filepath}")
     return real
 
+SANITISATION_REGEX = re.compile(r"(?i)(ignore|disregard|forget).{0,30}(above|previous|instruction)")
+
 def sanitise(text, max_len=400):
     text = text[:max_len]
     text = "".join(c for c in text if unicodedata.category(c)[0] != "C")
-    text = re.sub(r"(?i)(ignore|disregard|forget).{0,30}(above|previous|instruction)", "[redacted]", text)
+    text = SANITISATION_REGEX.sub("[redacted]", text)
     return text.strip()
 
 # Priority 1: Environment Variable, Priority 2: local file (deprecated)
