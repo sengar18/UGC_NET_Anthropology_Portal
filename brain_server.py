@@ -1,25 +1,8 @@
 import json
 import os
-import sys
 import re
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import unicodedata
-import subprocess
-
-def ensure_package(package, import_name):
-    try:
-        __import__(import_name)
-    except ImportError:
-        result = subprocess.run(
-            [sys.executable, "-m", "pip", "install", package],
-            capture_output=True, text=True
-        )
-        if result.returncode != 0:
-            raise RuntimeError(f"Failed to install {package}:\n{result.stderr}")
-        __import__(import_name)
-
-ensure_package("pymupdf", "fitz")
-ensure_package("groq", "groq")
 
 import fitz
 from groq import Groq
