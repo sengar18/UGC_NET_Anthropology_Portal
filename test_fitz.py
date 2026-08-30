@@ -1,7 +1,8 @@
 import fitz
 import re
+import os
 
-pdf_path = r'C:\Users\ashis\Downloads\Folder_1\MANI-002B3E.pdf'
+pdf_path = os.path.join("Folder_1", "MANI-002B3E.pdf")
 doc = fitz.open(pdf_path)
 
 skip_keywords = ["course coordinator", "block preparation", "print production", "all rights reserved",

@@ -13,7 +13,7 @@ pdf_mappings = {
     10: ['Block-4.pdf']
 }
 
-INPUT_FOLDER = r'C:\Users\ashis\Downloads\Folder_1'
+INPUT_FOLDER = 'Folder_1'
 
 def clean_paragraph(raw_text):
     lines = raw_text.split('\n')
@@ -109,7 +109,7 @@ for unit_num, pdf_files in pdf_mappings.items():
         all_unit_text += "\n</details>\n"
         
     # Write to the unit's Summary.md
-    summary_path = rf"C:\Users\ashis\Downloads\UGC_NET_Anthropology\Unit_{unit_num}\Summary.md"
+    summary_path = os.path.join(f"Unit_{unit_num}", "Summary.md")
     if os.path.exists(summary_path):
         # Replace surrogates before writing
         safe_text = all_unit_text.encode('utf-8', 'replace').decode('utf-8')
