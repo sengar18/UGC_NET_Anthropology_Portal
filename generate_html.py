@@ -2,10 +2,6 @@ import os
 import json
 import subprocess
 
-# 1. Run Mock Data Generator
-result = subprocess.run(['python', r'Paper_I_Aptitude\Mock_Data_Generator.py'], capture_output=True, text=True)
-mock_data_output = result.stdout
-
 # 2. Collect all md files
 content_dict = {}
 for root, dirs, files in os.walk('.'):
@@ -366,7 +362,6 @@ html_template = """<!DOCTYPE html>
 
     <script>
         const dbContent = /*CONTENT_JSON_REPLACE*/;
-        const mockData = /*MOCK_DATA_REPLACE*/;
 
         function markStudied(btn) {
             btn.classList.toggle('studied');
@@ -791,10 +786,8 @@ html_template = """<!DOCTYPE html>
 # Replace placeholders
 # Need to escape </script> to prevent the browser from closing the script tag early when parsing JSON
 content_json = json.dumps(content_dict).replace('</script>', '<\\/script>')
-mock_data_json = json.dumps(mock_data_output).replace('</script>', '<\\/script>')
 
 final_html = html_template.replace('/*CONTENT_JSON_REPLACE*/', content_json)
-final_html = final_html.replace('/*MOCK_DATA_REPLACE*/', mock_data_json)
 
 with open('index.html', 'w', encoding='utf-8') as f:
     f.write(final_html)
