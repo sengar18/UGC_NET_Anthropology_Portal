@@ -1,6 +1,7 @@
 from pypdf import PdfReader
+import os
 
-pdf_path = r'C:\Users\ashis\Downloads\Folder_1\MANI-002B3E.pdf'
+pdf_path = os.path.join("Folder_1", "MANI-002B3E.pdf")
 reader = PdfReader(pdf_path)
 
 with open('test_extract.txt', 'w', encoding='utf-8') as f:

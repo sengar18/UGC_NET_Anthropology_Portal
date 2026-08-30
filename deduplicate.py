@@ -1,6 +1,7 @@
 import glob
 import string
 import re
+import os
 
 PUNCTUATION_TABLE = str.maketrans('', '', string.punctuation)
 
@@ -19,7 +20,7 @@ seen_paragraphs = set()
 redundancy_count = 0
 total_removed_chars = 0
 
-for file_path in sorted(glob.glob(r'C:\Users\ashis\Downloads\UGC_NET_Anthropology\Unit_*\Summary.md')):
+for file_path in sorted(glob.glob(os.path.join("Unit_*", "Summary.md"))):
     print(f"Processing {file_path}...")
     
     with open(file_path, 'r', encoding='utf-8') as f:

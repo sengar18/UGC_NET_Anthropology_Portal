@@ -2,7 +2,7 @@ import os
 
 # Revert Summary.md files by removing the injected detailed PDF content
 for unit_num in range(1, 11):
-    summary_path = rf"C:\Users\ashis\Downloads\UGC_NET_Anthropology\Unit_{unit_num}\Summary.md"
+    summary_path = os.path.join(f"Unit_{unit_num}", "Summary.md")
     if os.path.exists(summary_path):
         with open(summary_path, 'r', encoding='utf-8') as f:
             content = f.read()

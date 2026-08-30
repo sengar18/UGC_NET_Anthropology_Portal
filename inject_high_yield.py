@@ -93,7 +93,7 @@ high_value_topics = {
 }
 
 for unit_num, content in high_value_topics.items():
-    summary_path = rf"C:\Users\ashis\Downloads\UGC_NET_Anthropology\Unit_{unit_num}\Summary.md"
+    summary_path = os.path.join(f"Unit_{unit_num}", "Summary.md")
     if os.path.exists(summary_path):
         with open(summary_path, 'r', encoding='utf-8') as f:
             old_content = f.read()
