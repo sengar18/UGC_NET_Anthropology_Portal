@@ -15,6 +15,8 @@ pdf_mappings = {
 
 INPUT_FOLDER = r'C:\Users\ashis\Downloads\Folder_1'
 
+SECTION_PATTERN = re.compile(r'^(unit \d+|block \d+|chapter \d+)$')
+
 def clean_paragraph(raw_text):
     lines = raw_text.split('\n')
     cleaned_lines = []
@@ -42,7 +44,7 @@ def clean_paragraph(raw_text):
             continue
             
         if is_skipping_section:
-            if re.match(r'^(unit \d+|block \d+|chapter \d+)$', lower_line) or lower_line.isupper() and len(lower_line) > 10:
+            if SECTION_PATTERN.match(lower_line) or lower_line.isupper() and len(lower_line) > 10:
                 is_skipping_section = False # Might be a new section/unit starting
             else:
                 continue
