@@ -4,6 +4,7 @@ import re
 
 UNIT_PATTERN = re.compile(r'^(unit \d+|block \d+|chapter \d+|section \d+)$')
 SPACE_PATTERN = re.compile(r'\s+')
+SKIP_SECTIONS = {"references", "suggested reading", "let us sum up", "glossary"}
 
 pdf_mappings = {
     1: ['BLOCK 1.pdf', 'Unit-1.pdf'],
@@ -18,13 +19,13 @@ pdf_mappings = {
 
 INPUT_FOLDER = r'C:\Users\ashis\Downloads\Folder_1'
 
-skip_keywords = [
+SKIP_KEYWORDS = frozenset([
     "coordinator", "preparation team", "print production", "all rights reserved",
     "isbn-", "check your progress", "suggested reading", "references", "content editor",
     "let us sum up", "glossary", "expert committee", "indira gandhi national open university",
     "school of social sciences", "objectives", "introduction", "unit writers", "soss, ignou",
     "printed and published on behalf", "lasertypeset by", "authors are responsible"
-]
+])
 
 for unit_num, pdf_files in pdf_mappings.items():
     print(f"Processing Unit {unit_num} PDFs...")
@@ -59,7 +60,7 @@ for unit_num, pdf_files in pdf_mappings.items():
 
                     text_lower = text.lower()
 
-                    if text_lower in ["references", "suggested reading", "let us sum up", "glossary"]:
+                    if text_lower in SKIP_SECTIONS:
                         skip_mode = True
                         continue
 
@@ -72,7 +73,7 @@ for unit_num, pdf_files in pdf_mappings.items():
                     if len(text) < 25 and (text.isdigit() or text.isupper() or len(text.split()) < 4):
                         continue
 
-                    if any(sk in text_lower for sk in skip_keywords):
+                    if any(sk in text_lower for sk in SKIP_KEYWORDS):
                         continue
 
                     # Skip lines that are mostly just dots (e.g. from fill-in-the-blank questions)
