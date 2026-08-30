@@ -37,3 +37,19 @@ def test_safe_path_escape_absolute(tmp_path):
     # Absolute path outside base directory
     with pytest.raises(ValueError, match=f"Path escape blocked: .*"):
         safe_path(str(escape_file), str(base_dir))
+
+def test_process_pdf_file_error_path(tmp_path):
+    from unittest.mock import patch
+    from brain_server import _process_pdf_file
+
+    base_dir = tmp_path / "base"
+    base_dir.mkdir()
+    target_file = base_dir / "target.pdf"
+    target_file.write_text("not a pdf")
+
+    with patch("brain_server.fitz.open") as mock_open:
+        mock_open.side_effect = Exception("Mocked fitz exception")
+
+        result = _process_pdf_file(str(target_file), str(base_dir), "target.pdf")
+
+        assert result == []
