@@ -16,7 +16,7 @@ pdf_mappings = {
     10: ['Block-4.pdf']
 }
 
-INPUT_FOLDER = r'C:\Users\ashis\Downloads\Folder_1'
+INPUT_FOLDER = 'dummy_pdfs'
 
 skip_keywords = [
     "coordinator", "preparation team", "print production", "all rights reserved",
@@ -104,7 +104,7 @@ for unit_num, pdf_files in pdf_mappings.items():
             print(f"  Error reading {pdf_name}: {e}")
             continue
 
-    summary_path = rf"C:\Users\ashis\Downloads\UGC_NET_Anthropology\Unit_{unit_num}\Summary.md"
+    summary_path = f"Unit_{unit_num}/Summary.md"
     if os.path.exists(summary_path):
         with open(summary_path, 'a', encoding='utf-8') as f:
             f.write(all_unit_text)
