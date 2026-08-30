@@ -37,11 +37,8 @@ def sanitise(text, max_len=400):
     text = re.sub(r"(?i)(ignore|disregard|forget).{0,30}(above|previous|instruction)", "[redacted]", text)
     return text.strip()
 
-# Priority 1: Environment Variable, Priority 2: local file (deprecated)
+# Use only Environment Variable for security
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
-if not GROQ_API_KEY and os.path.exists("groq_key.txt"):
-    with open("groq_key.txt", "r") as f:
-        GROQ_API_KEY = f.read().strip()
 
 if not GROQ_API_KEY:
     print("\n[WARNING] GROQ_API_KEY not found. AI Summarizer will be disabled, but Offline Textbook Scanner will still work!")
