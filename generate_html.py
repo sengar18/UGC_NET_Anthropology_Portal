@@ -657,7 +657,7 @@ html_template = """<!DOCTYPE html>
                     // Fix horizontal scrolling and stickiness
                     styles += `
                     .conquest-container {
-                        overflow-x: hidden;
+                        overflow-x: clip;
                         padding-top: 10px;
                         margin: -40px; /* Counteract #content-area padding */
                     }
