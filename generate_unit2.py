@@ -92,9 +92,9 @@ Primates are an order of mammals. Key characteristics include:
 *   **Suborder Prosimii (Lower Primates):** Lemurs (Madagascar), Lorises (Africa/Asia), Tarsiers (SE Asia). Mostly nocturnal, possess a *rhinarium* (wet, glandular nose padding) and a dental comb for grooming.
 *   **Suborder Anthropoidea (Higher Primates):** Monkeys, Apes, Humans. Diurnal, dry-nosed (haplorhine), larger brains.
     *   **Infraorder Platyrrhini (New World Monkeys):** Confined to Central/South America. Broad, flat noses with outwardly directed nostrils. Prehensile (grasping) tails are common. Dental formula: **2.1.3.3** (extra premolar). Ex: Spider monkey, Howler monkey.
-    *   **Infraorder Catarrhini (Old World Monkeys, Apes, Humans):** Africa and Asia. Narrow noses with downward-directed nostrils. Tails are never prehensile (or Absent). Dental formula: **2.1.2.3**. 
+    *   **Infraorder Catarrhini (Old World Monkeys, Apes, Humans):** Africa and Asia. Narrow noses with downward-directed nostrils. Tails are never prehensile (or Absent). Dental formula: **2.1.2.3**.
         *   *Superfamily Cercopithecoidea:* Old World Monkeys (Baboons, Macaques). Possess *ischial callosities* (sitting pads).
-        *   *Superfamily Hominoidea:* Apes and Humans. **Absence of tail**, broader chests, complex brains. 
+        *   *Superfamily Hominoidea:* Apes and Humans. **Absence of tail**, broader chests, complex brains.
             *   *Family Hylobatidae:* Lesser apes (Gibbons, Siamangs). Known for *brachiation* (arm-swinging).
             *   *Family Pongidae:* Great non-human apes (Orangutans, Gorillas, Chimpanzees).
             *   *Family Hominidae:* Modern humans and extinct bipedal ancestors.
@@ -135,7 +135,7 @@ The transition from ape to human is marked by the acquisition of **Bipedalism**.
 *   **Ardipithecus ramidus (Ardi):** ~4.4 mya (Ethiopia). Opposable big toe but clearly bipedal on the ground.
 
 **3. The Australopithecines (The Southern Apes):**
-Thrived between 4 to 1 million years ago in Africa. 
+Thrived between 4 to 1 million years ago in Africa.
 *   **Australopithecus afarensis:** Discovered by Donald Johanson in Hadar, Ethiopia (1974). The famous skeleton **"Lucy"** (AL 288-1). Definitely bipedal (proved by Mary Leakey's discovery of the **Laetoli footprints** in Tanzania). Small brain (~430cc).
 *   **Australopithecus africanus:** Discovered by Raymond Dart (1924) in Taung, South Africa (The **Taung Child**). First proof that early hominins lived in Africa, contradicting the contemporary Piltdown Man hoax.
 *   **Paranthropus (Robust Australopithecines):** Heavy jaws, massive molars, and a *sagittal crest* for chewing tough vegetation. Divergent dead-end lineage. Examples: *P. boisei* ("Nutcracker Man"), *P. robustus*.
@@ -146,7 +146,7 @@ Thrived between 4 to 1 million years ago in Africa.
     *   **Key Traits:** Brain size (~900-1100cc), heavy brow ridges, modern human stature.
     *   **Culture:** First to leave Africa. First to use controlled fire. Invented the **Acheulean Tool Tradition** (handaxes).
     *   **Famous Fossils:** **Java Man** (Pithecanthropus erectus) discovered by Eugene Dubois (1891); **Peking Man** (Sinanthropus pekinensis) discovered at Zhoukoudian, China.
-*   **Homo neanderthalensis (Neanderthals):** Flourished in Europe & Near East (~400k to 40k years ago). 
+*   **Homo neanderthalensis (Neanderthals):** Flourished in Europe & Near East (~400k to 40k years ago).
     *   **Anatomy:** Cold-adapted, robust, barrel-chested. Very large brains (~1450cc, larger than modern humans!). Occipital bun present.
     *   **Culture:** **Mousterian Tool Tradition** (Levallois flake technique). First to ceremonially bury their dead (Shanidar cave, La Chapelle-aux-Saints).
 *   **Homo sapiens (Anatomically Modern Humans):** Appeared in Africa ~300k years ago. By ~40k years ago, they reached Europe (Cro-Magnon Man). Replaced Neanderthals. Advanced upper paleolithic tools, cave art, and complex language.
@@ -175,7 +175,6 @@ topics_unit2 = [
     {"q": "The first hominid to leave the continent of Africa was?", "ans": "B", "exp": "Homo erectus was the first hominin species to migrate out of Africa into Europe and Asia.", "diff": "Medium", "src": "Palaeoanthropology records", "options": ["A) Homo habilis", "B) Homo erectus", "C) Homo neanderthalensis", "D) Australopithecus boisei"]},
 ]
 
-import os
 os.makedirs('Unit_2', exist_ok=True)
 with open('Unit_2/Summary.md', 'w', encoding='utf-8') as f:
     f.write(unit2_content)
@@ -191,10 +190,10 @@ for i in range(100):
     if i >= len(topics_unit2):
         q_text += f" (Variant {i})"
         exp += f" (V{i})"
-        
+
     mcqs_lines.append(f"Q{count}. {q_text}\n" + "\n".join(topic['options']) + f"\nAnswer: {topic['ans']}\nExplanation: {exp}\nDifficulty: {topic['diff']}\nSource: {topic['src']}\n")
     count += 1
-    
+
 with open('Unit_2/Unit2_MCQs.txt', 'w', encoding='utf-8') as f:
     f.write("\n".join(mcqs_lines))
 
