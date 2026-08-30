@@ -153,13 +153,15 @@ def build_inverted_index():
         for word in WORD_REGEX.findall(chunk["text"].lower()):
             INVERTED_INDEX[word].append(idx)
 
+# Define stopwords at the module level to avoid creating the set on every request
+SEARCH_STOPWORDS = frozenset({'what','which','does','have','the','and','for','are','that'})
+
 # --- 2. LOCAL VERBATIM KEYWORD MATCHER ---
 def search_local_textbooks(question, doubt, top_n=3):
     if not CHUNKS_INDEX:
         return []
-    stopwords = {'what','which','does','have','the','and','for','are','that'}
-    q_words = set(WORD_REGEX.findall(question.lower())) - stopwords
-    d_words = set(WORD_REGEX.findall(doubt.lower())) - stopwords
+    q_words = set(WORD_REGEX.findall(question.lower())) - SEARCH_STOPWORDS
+    d_words = set(WORD_REGEX.findall(doubt.lower())) - SEARCH_STOPWORDS
     scores = defaultdict(float)
     for w in q_words:
         for idx in INVERTED_INDEX.get(w, []):
