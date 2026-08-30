@@ -1,6 +1,39 @@
 import os
 import pytest
-from brain_server import safe_path
+from unittest.mock import patch, MagicMock
+from brain_server import safe_path, ensure_package
+
+def test_ensure_package_already_installed():
+    with patch('builtins.__import__') as mock_import:
+        with patch('subprocess.run') as mock_run:
+            ensure_package("dummy_pkg", "dummy_module")
+            mock_import.assert_called_once_with("dummy_module")
+            mock_run.assert_not_called()
+
+def test_ensure_package_install_success():
+    with patch('builtins.__import__') as mock_import:
+        # First import fails, second succeeds
+        mock_import.side_effect = [ImportError("No module named dummy_module"), MagicMock()]
+
+        with patch('subprocess.run') as mock_run:
+            mock_run.return_value = MagicMock(returncode=0)
+
+            ensure_package("dummy_pkg", "dummy_module")
+
+            assert mock_import.call_count == 2
+            mock_run.assert_called_once()
+
+def test_ensure_package_install_failure():
+    with patch('builtins.__import__') as mock_import:
+        mock_import.side_effect = ImportError("No module")
+
+        with patch('subprocess.run') as mock_run:
+            mock_run.return_value = MagicMock(returncode=1, stderr="pip error")
+
+            with pytest.raises(RuntimeError, match="Failed to install dummy_pkg:\npip error"):
+                ensure_package("dummy_pkg", "dummy_module")
+
+            mock_run.assert_called_once()
 
 def test_safe_path_valid(tmp_path):
     # Setup a dummy directory and file
