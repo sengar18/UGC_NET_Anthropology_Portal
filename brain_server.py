@@ -176,14 +176,23 @@ class BrainRequestHandler(BaseHTTPRequestHandler):
     def end_headers(self):
         allowed_origins_env = os.environ.get("ALLOWED_ORIGINS")
         if allowed_origins_env:
-            ALLOWED_ORIGINS = {origin.strip() for origin in allowed_origins_env.split(",") if origin.strip()}
+            if allowed_origins_env.strip() == "*":
+                ALLOWED_ORIGINS = {"*"}
+            else:
+                ALLOWED_ORIGINS = {
+                    origin.strip() for origin in allowed_origins_env.split(",")
+                    if origin.strip().startswith(("http://", "https://"))
+                }
         else:
             ALLOWED_ORIGINS = {"http://localhost:3000", "http://localhost:8000"}
 
         origin = self.headers.get("Origin", "")
-        if origin in ALLOWED_ORIGINS:
+        if "*" in ALLOWED_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", "*")
+        elif origin in ALLOWED_ORIGINS:
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
+
         self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         super().end_headers()
